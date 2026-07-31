@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-bind="companyName">Musterfirma</title>
+  <meta name="description" data-bind-attr="content:metaDescription" content="">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" data-bind="logoText">Musterfirma</a>
+      <nav class="nav" id="mainNav">
+        <a href="#leistungen">Leistungen</a>
+        <a href="#ueber-uns">Über uns</a>
+        <a href="#referenzen">Referenzen</a>
+        <a href="#preise">Preise</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kontakt" class="nav-cta">Kontakt</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggle" class="theme-toggle" aria-label="Farbmodus wechseln" title="Farbmodus wechseln">🌙</button>
+        <button id="navToggle" class="nav-toggle" aria-label="Menü öffnen">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <h1 data-bind="hero.heading">Willkommen</h1>
+      <p class="hero-sub" data-bind="hero.subheading">Untertitel</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" data-bind="hero.ctaText" data-bind-attr="href:hero.ctaLink" href="#kontakt">CTA</a>
+        <a class="btn btn-outline" data-bind="hero.secondaryCtaText" data-bind-attr="href:hero.secondaryCtaLink" href="#leistungen">CTA 2</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ÜBER UNS ================= -->
+  <section id="ueber-uns" class="section about">
+    <div class="container">
+      <h2 data-bind="about.heading">Über uns</h2>
+      <p class="section-text" data-bind="about.text">Text</p>
+      <div class="stats" id="statsList"></div>
+    </div>
+  </section>
+
+  <!-- ================= LEISTUNGEN ================= -->
+  <section id="leistungen" class="section services">
+    <div class="container">
+      <h2 data-bind="services.heading">Leistungen</h2>
+      <p class="section-sub" data-bind="services.subheading">Untertitel</p>
+      <div class="services-grid" id="servicesList"></div>
+    </div>
+  </section>
+
+  <!-- ================= REFERENZEN / GALERIE ================= -->
+  <section id="referenzen" class="section gallery">
+    <div class="container">
+      <h2 data-bind="gallery.heading">Referenzen</h2>
+      <p class="section-sub" data-bind="gallery.subheading">Untertitel</p>
+      <div class="gallery-grid" id="galleryList"></div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section class="section testimonials">
+    <div class="container">
+      <h2 data-bind="testimonials.heading">Kundenstimmen</h2>
+      <div class="testimonials-grid" id="testimonialsList"></div>
+    </div>
+  </section>
+
+  <!-- ================= PREISE ================= -->
+  <section id="preise" class="section pricing">
+    <div class="container">
+      <h2 data-bind="pricing.heading">Preise</h2>
+      <p class="section-sub" data-bind="pricing.subheading">Untertitel</p>
+      <div class="pricing-grid" id="pricingList"></div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq" class="section faq">
+    <div class="container">
+      <h2 data-bind="faq.heading">FAQ</h2>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- ================= KONTAKT ================= -->
+  <section id="kontakt" class="section contact">
+    <div class="container contact-inner">
+      <div class="contact-info">
+        <h2 data-bind="contact.heading">Kontakt</h2>
+        <p class="section-sub" data-bind="contact.subheading">Untertitel</p>
+        <ul class="contact-details">
+          <li>📍 <span data-bind="contact.address">Adresse</span></li>
+          <li>📞 <a data-bind="contact.phone" data-bind-attr="href:contact.phoneHref">Telefon</a></li>
+          <li>✉️ <a data-bind="contact.email" data-bind-attr="href:contact.emailHref">E-Mail</a></li>
+          <li>🕒 <span data-bind="contact.openingHours">Öffnungszeiten</span></li>
+        </ul>
+        <div class="social-links" id="socialLinks"></div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <label>Name
+          <input type="text" name="name" required>
+        </label>
+        <label>E-Mail
+          <input type="email" name="email" required>
+        </label>
+        <label>Nachricht
+          <textarea name="message" rows="5" required></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary">Nachricht senden</button>
+        <p class="form-success" id="formSuccess" hidden>Vielen Dank! Ihre Nachricht wurde übermittelt (Demo).</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> <span data-bind="footer.copyrightName">Firma</span>. Alle Rechte vorbehalten.</p>
+      <div class="footer-links">
+        <a data-bind-attr="href:footer.imprintLink" href="#">Impressum</a>
+        <a data-bind-attr="href:footer.privacyLink" href="#">Datenschutz</a>
+      </div>
+      <p class="demo-note">Dies ist eine unverbindliche Demo-Website.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
