@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elektro Berger – Ihre Anfrage in 2 Minuten</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #14181c;
+    --surface: #1c2228;
+    --surface-2: #232b32;
+    --line: #323c44;
+    --ink: #eeeae2;
+    --ink-dim: #a7afb6;
+    --copper: #c97a3d;
+    --copper-bright: #e0995c;
+    --spark: #f2c14e;
+    --radius: 10px;
+    --maxw: 1120px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Space Grotesk', sans-serif;
+    margin:0 0 .4em 0;
+    letter-spacing:-0.01em;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:.02em; }
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+  a{ color:inherit; }
+
+  /* circuit trace (desktop signature element) */
+  #trace{
+    position:fixed; top:0; left:18px; width:3px; height:100vh; z-index:5;
+    pointer-events:none;
+  }
+  #trace svg{ height:100%; width:100%; overflow:visible; }
+  #trace path{
+    fill:none; stroke:var(--line); stroke-width:2;
+  }
+  #trace .fill{
+    stroke:var(--copper); stroke-dasharray: 1 1; transition:stroke-dashoffset .1s linear;
+  }
+  @media (max-width: 860px){ #trace{ display:none; } }
+
+  /* header */
+  header{
+    position:sticky; top:0; z-index:20;
+    padding:18px 0;
+    background:rgba(20,24,28,0);
+    border-bottom:1px solid transparent;
+    transition:background .25s ease, border-color .25s ease;
+  }
+  header.solid{ background:rgba(20,24,28,.92); backdrop-filter:blur(6px); border-color:var(--line); }
+  .navbar{ display:flex; align-items:center; justify-content:space-between; }
+  .logo{ display:flex; align-items:center; gap:10px; font-weight:600; font-size:1.05rem; }
+  .logo svg{ width:22px; height:22px; }
+  nav.links{ display:flex; gap:28px; font-size:.92rem; color:var(--ink-dim); }
+  nav.links a:hover{ color:var(--ink); }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:11px 20px; border-radius:999px;
+    font-size:.9rem; font-weight:600; cursor:pointer;
+    border:1px solid transparent; text-decoration:none;
+    transition:transform .15s ease, background .2s ease, border-color .2s ease;
+  }
+  .btn:active{ transform:scale(.97); }
+  .btn-primary{ background:var(--copper); color:#171310; }
+  .btn-primary:hover{ background:var(--copper-bright); }
+  .btn-ghost{ background:transparent; border-color:var(--line); color:var(--ink); font-size:.85rem; padding:9px 16px; }
+  .btn-ghost:hover{ border-color:var(--copper); }
+
+  /* hero */
+  .hero{ position:relative; padding:96px 0 80px; overflow:hidden; }
+  .hero-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center; }
+  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; } }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:.78rem; color:var(--copper-bright);
+    text-transform:uppercase; letter-spacing:.12em; margin-bottom:18px;
+  }
+  .eyebrow::before{ content:''; width:7px; height:7px; border-radius:50%; background:var(--spark); box-shadow:0 0 10px var(--spark); }
+  .hero h1{ font-size:clamp(2.2rem, 4.4vw, 3.4rem); line-height:1.05; }
+  .hero h1 span{ color:var(--copper-bright); }
+  .hero p.sub{ color:var(--ink-dim); font-size:1.08rem; max-width:46ch; margin:18px 0 30px; }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+
+  .hero-visual{
+    background:var(--surface); border:1px solid var(--line); border-radius:16px;
+    padding:22px; position:relative;
+  }
+  .hero-visual svg{ width:100%; height:auto; display:block; }
+
+  /* stat strip */
+  .stats{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:26px 0;
+  }
+  .stats .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px; }
+  .stat{ text-align:left; }
+  .stat b{ display:block; font-family:'Space Grotesk'; font-size:1.5rem; color:var(--copper-bright); }
+  .stat span{ font-size:.82rem; color:var(--ink-dim); }
+
+  section{ padding:80px 0; }
+  .section-head{ max-width:60ch; margin-bottom:44px; }
+  .section-head .eyebrow{ margin-bottom:10px; }
+  .section-head h2{ font-size:clamp(1.6rem,3vw,2.2rem); }
+  .section-head p{ color:var(--ink-dim); }
+
+  /* services */
+  .services-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  @media (max-width:900px){ .services-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:520px){ .services-grid{ grid-template-columns:1fr; } }
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px; transition:border-color .2s ease, transform .2s ease;
+  }
+  .card:hover{ border-color:var(--copper); transform:translateY(-3px); }
+  .card svg{ width:28px; height:28px; color:var(--copper-bright); margin-bottom:14px; }
+  .card h3{ font-size:1rem; margin-bottom:6px; }
+  .card p{ font-size:.9rem; color:var(--ink-dim); margin:0; }
+
+  /* chat demo */
+  .chat-section{ background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .chat-shell{
+    background:var(--bg); border:1px solid var(--line); border-radius:16px;
+    max-width:640px; margin:0 auto; overflow:hidden;
+  }
+  .chat-head{
+    display:flex; align-items:center; gap:10px; padding:16px 20px;
+    border-bottom:1px solid var(--line); background:var(--surface-2);
+  }
+  .chat-dot{ width:9px; height:9px; border-radius:50%; background:#5fce7a; box-shadow:0 0 8px #5fce7a; }
+  .chat-head span{ font-size:.85rem; color:var(--ink-dim); }
+  .chat-head b{ font-size:.92rem; }
+  #chatlog{
+    height:340px; overflow-y:auto; padding:20px; display:flex; flex-direction:column; gap:12px;
+  }
+  .msg{ max-width:80%; padding:11px 15px; border-radius:12px; font-size:.92rem; line-height:1.45; }
+  .msg.bot{ background:var(--surface-2); align-self:flex-start; border-bottom-left-radius:4px; }
+  .msg.user{ background:var(--copper); color:#171310; align-self:flex-end; border-bottom-right-radius:4px; }
+  .msg.typing{ display:flex; gap:4px; align-items:center; padding:14px 16px; }
+  .msg.typing span{ width:6px; height:6px; border-radius:50%; background:var(--ink-dim); animation:blink 1.2s infinite; }
+  .msg.typing span:nth-child(2){ animation-delay:.2s; }
+  .msg.typing span:nth-child(3){ animation-delay:.4s; }
+  @keyframes blink{ 0%,80%,100%{ opacity:.3; } 40%{ opacity:1; } }
+  .starters{ display:flex; gap:8px; flex-wrap:wrap; padding:0 20px 14px; }
+  .chip{
+    font-size:.78rem; padding:7px 12px; border-radius:999px; border:1px solid var(--line);
+    color:var(--ink-dim); cursor:pointer; background:transparent;
+  }
+  .chip:hover{ border-color:var(--copper); color:var(--ink); }
+  .chat-input{ display:flex; border-top:1px solid var(--line); }
+  .chat-input input{
+    flex:1; background:transparent; border:none; padding:16px 18px; color:var(--ink); font-size:.92rem; outline:none;
+    font-family:'IBM Plex Sans';
+  }
+  .chat-input input::placeholder{ color:var(--ink-dim); }
+  .chat-input button{
+    background:var(--copper); border:none; padding:0 22px; color:#171310; font-weight:600; cursor:pointer;
+  }
+  .chat-input button:hover{ background:var(--copper-bright); }
+  .chat-note{ text-align:center; font-size:.76rem; color:var(--ink-dim); margin-top:14px; }
+
+  /* process */
+  .steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  @media (max-width:900px){ .steps{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px){ .steps{ grid-template-columns:1fr; } }
+  .step{ position:relative; padding-top:8px; }
+  .step .n{
+    font-family:'Space Grotesk'; font-size:.78rem; color:var(--copper-bright);
+    border:1px solid var(--copper); border-radius:999px; width:28px; height:28px;
+    display:flex; align-items:center; justify-content:center; margin-bottom:16px;
+  }
+  .step h3{ font-size:.98rem; margin-bottom:6px; }
+  .step p{ font-size:.87rem; color:var(--ink-dim); margin:0; }
+
+  /* contact */
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; }
+  @media (max-width:860px){ .contact-grid{ grid-template-columns:1fr; } }
+  form.lead{ display:flex; flex-direction:column; gap:12px; }
+  form.lead input, form.lead textarea{
+    background:var(--surface); border:1px solid var(--line); border-radius:8px;
+    padding:13px 15px; color:var(--ink); font-family:'IBM Plex Sans'; font-size:.92rem; outline:none;
+  }
+  form.lead input:focus, form.lead textarea:focus{ border-color:var(--copper); }
+  form.lead textarea{ resize:vertical; min-height:90px; }
+  .lead-success{
+    display:none; background:var(--surface); border:1px solid var(--copper); border-radius:8px;
+    padding:16px; font-size:.9rem; margin-top:6px;
+  }
+  .lead-success.show{ display:block; }
+
+  footer{ border-top:1px solid var(--line); padding:34px 0; }
+  footer .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:.82rem; color:var(--ink-dim); }
+
+  ::selection{ background:var(--copper); color:#171310; }
+  :focus-visible{ outline:2px solid var(--copper-bright); outline-offset:2px; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="trace">
+  <svg viewBox="0 0 3 100" preserveAspectRatio="none">
+    <path d="M1.5,0 L1.5,100" />
+    <path class="fill" d="M1.5,0 L1.5,100" stroke-dasharray="100 100" stroke-dashoffset="100" />
+  </svg>
+</div>
+
+<header id="site-header">
+  <div class="wrap navbar">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Elektro Berger
+    </div>
+    <nav class="links">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#chat">Einschätzung</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a href="#chat" class="btn btn-primary">Kostenlose Einschätzung</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow mono">Elektroinstallation · Notdienst · Smart Home</div>
+      <h1>Strom, der einfach <span>läuft</span>.</h1>
+      <p class="sub">Sagen Sie uns kurz, worum es geht – unser Anfrage-Assistent stellt die richtigen Fragen und Sie bekommen eine erste Einschätzung, bevor Sie den Hörer in die Hand nehmen.</p>
+      <div class="hero-ctas">
+        <a href="#chat" class="btn btn-primary">Anfrage per Chat starten</a>
+        <a href="#kontakt" class="btn btn-ghost">Lieber Formular</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg viewBox="0 0 320 220" fill="none">
+        <rect x="0" y="0" width="320" height="220" rx="10" fill="#171d22"/>
+        <circle cx="40" cy="40" r="4" fill="#c97a3d"/>
+        <circle cx="120" cy="40" r="4" fill="#323c44"/>
+        <circle cx="200" cy="40" r="4" fill="#323c44"/>
+        <circle cx="280" cy="40" r="4" fill="#323c44"/>
+        <path d="M40,40 H120 V90 H200 V40 H280" stroke="#c97a3d" stroke-width="2" fill="none"/>
+        <path d="M40,90 H90 V150" stroke="#3a444c" stroke-width="2" fill="none"/>
+        <path d="M280,90 H230 V150" stroke="#3a444c" stroke-width="2" fill="none"/>
+        <rect x="60" y="150" width="60" height="36" rx="6" fill="#232b32" stroke="#323c44"/>
+        <text x="90" y="172" fill="#a7afb6" font-size="9" text-anchor="middle" font-family="IBM Plex Mono">Sicherung</text>
+        <rect x="200" y="150" width="60" height="36" rx="6" fill="#232b32" stroke="#323c44"/>
+        <text x="230" y="172" fill="#a7afb6" font-size="9" text-anchor="middle" font-family="IBM Plex Mono">Schalter</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>15 Jahre</b><span>im Kanton tätig</span></div>
+    <div class="stat"><b>24 / 7</b><span>Notdienst-Erreichbarkeit</span></div>
+    <div class="stat"><b>&lt; 2 Std.</b><span>durchschnittliche Rückmeldezeit</span></div>
+    <div class="stat"><b>4.9 / 5</b><span>Kundenbewertung</span></div>
+  </div>
+</div>
+
+<section id="leistungen">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow mono">Leistungen</div>
+      <h2>Vier Bereiche, ein Ansprechpartner</h2>
+      <p>Vom Wohnungsumbau bis zur Betriebshalle – wir übernehmen Planung, Material und Ausführung aus einer Hand.</p>
+    </div>
+    <div class="services-grid">
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18h6M10 22h4M12 2a6 6 0 00-4 10.5c.7.6 1 1.4 1 2.3V16h6v-1.2c0-.9.3-1.7 1-2.3A6 6 0 0012 2z"/></svg>
+        <h3>Elektroinstallation</h3>
+        <p>Neubau, Sanierung, Umbau – normgerecht geplant und sauber ausgeführt.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3v-6h6v6h3a1 1 0 001-1V10"/></svg>
+        <h3>Smart Home</h3>
+        <p>Beleuchtung, Heizung und Storen zentral steuerbar – ohne neue Kabel, wo möglich.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V7l8-4v18M13 21V11l6 3v7M9 9v.01M9 12v.01M9 15v.01"/></svg>
+        <h3>Gewerbe &amp; Industrie</h3>
+        <p>Verteilanlagen, Maschinenanschlüsse und Wartung für Betriebe jeder Grösse.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+        <h3>24/7 Notdienst</h3>
+        <p>Stromausfall oder Kurzschluss? Wir sind auch ausserhalb der Bürozeiten erreichbar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chat-section" id="chat">
+  <div class="wrap">
+    <div class="section-head" style="margin-left:auto;margin-right:auto;text-align:center;">
+      <div class="eyebrow mono" style="justify-content:center;">Live-Demo</div>
+      <h2>Erzählen Sie uns, worum es geht</h2>
+      <p style="margin:0 auto;">Der Assistent stellt zwei, drei Rückfragen und fasst danach zusammen, was er unserem Team weitergibt.</p>
+    </div>
+    <div class="chat-shell">
+      <div class="chat-head">
+        <div class="chat-dot"></div>
+        <div><b>Anfrage-Assistent</b><br><span>antwortet in der Regel sofort</span></div>
+      </div>
+      <div id="chatlog">
+        <div class="msg bot">Guten Tag! Worum geht es bei Ihnen – Neuinstallation, eine Störung oder etwas anderes?</div>
+      </div>
+      <div class="starters" id="starters">
+        <button class="chip" data-msg="Ich habe einen Stromausfall im Keller">Stromausfall im Keller</button>
+        <button class="chip" data-msg="Ich möchte eine Wallbox für mein E-Auto installieren lassen">Wallbox fürs E-Auto</button>
+        <button class="chip" data-msg="Wir bauen unser Büro um und brauchen neue Stromanschlüsse">Büroumbau</button>
+      </div>
+      <div class="chat-input">
+        <input id="chatinput" type="text" placeholder="Ihre Nachricht…" />
+        <button id="sendbtn">Senden</button>
+      </div>
+    </div>
+    <p class="chat-note">Demo-Gespräch – in Ihrem echten Auftritt läuft die Zusammenfassung direkt in Ihr CRM.</p>
+  </div>
+</section>
+
+<section id="ablauf">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow mono">Ablauf</div>
+      <h2>Von der Anfrage bis zum Termin</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Anfrage stellen</h3><p>Per Chat oder Formular – wie es Ihnen lieber ist.</p></div>
+      <div class="step"><div class="n">2</div><h3>Einschätzung</h3><p>Der Assistent klärt Dringlichkeit und Art des Anliegens.</p></div>
+      <div class="step"><div class="n">3</div><h3>Rückmeldung</h3><p>Unser Team meldet sich in der Regel innert zwei Stunden.</p></div>
+      <div class="step"><div class="n">4</div><h3>Vor-Ort-Termin</h3><p>Fixer Termin, transparente Kostenschätzung vorab.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="eyebrow mono">Kontakt</div>
+      <h2>Lieber klassisch anfragen?</h2>
+      <p style="color:var(--ink-dim);max-width:42ch;">Kein Problem – füllen Sie das Formular aus, wir melden uns wie gewohnt persönlich zurück.</p>
+    </div>
+    <div>
+      <form class="lead" id="leadform">
+        <input type="text" placeholder="Name" required>
+        <input type="tel" placeholder="Telefon" required>
+        <textarea placeholder="Ihr Anliegen"></textarea>
+        <button type="submit" class="btn btn-primary" style="justify-content:center;">Anfrage senden</button>
+      </form>
+      <div class="lead-success" id="leadsuccess">Danke – wir melden uns innert zwei Stunden.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Elektro Berger GmbH · Beispiel-Landingpage</span>
+    <span>Musterstrasse 12 · 8000 Zürich</span>
+  </div>
+</footer>
+
+<script>
+  // header solid on scroll + trace progress
+  const header = document.getElementById('site-header');
+  const traceFill = document.querySelector('#trace .fill');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('solid', window.scrollY > 20);
+    const h = document.documentElement;
+    const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    if(traceFill) traceFill.style.strokeDashoffset = 100 - pct;
+  });
+
+  // chat demo
+  const chatlog = document.getElementById('chatlog');
+  const input = document.getElementById('chatinput');
+  const sendbtn = document.getElementById('sendbtn');
+  const starters = document.getElementById('starters');
+
+  const SYSTEM_PROMPT = `Du bist der freundliche Anfrage-Assistent auf der Website von "Elektro Berger GmbH", einem Elektro-Handwerksbetrieb in der Schweiz.
+Deine Aufgabe: Bei jeder Kundenanfrage in maximal 2-3 kurzen Rückfragen herausfinden: (1) Art des Anliegens, (2) Dringlichkeit (akute Störung vs. planbarer Termin), (3) grober Ort/Objekt (Wohnung, Haus, Büro, Betrieb).
+Antworte immer auf Deutsch, in maximal 2-3 Sätzen, warm aber sachlich, ohne Emojis.
+Sobald du genug weisst, fasse die Anfrage in einem Satz zusammen und sag, dass sich das Team meldet - erwähne keine falschen Fristen, sondern schreibe allgemein "sich zeitnah melden".
+Erfinde keine Preise oder Termine. Wenn nach akuten Notfällen (z.B. Stromschlag-Gefahr, Brandgeruch) gefragt wird, empfiehl zusätzlich die Notfallnummer zu wählen.`;
+
+  function addMsg(text, who){
+    const div = document.createElement('div');
+    div.className = 'msg ' + who;
+    div.textContent = text;
+    chatlog.appendChild(div);
+    chatlog.scrollTop = chatlog.scrollHeight;
+    return div;
+  }
+
+  function addTyping(){
+    const div = document.createElement('div');
+    div.className = 'msg bot typing';
+    div.innerHTML = '<span></span><span></span><span></span>';
+    chatlog.appendChild(div);
+    chatlog.scrollTop = chatlog.scrollHeight;
+    return div;
+  }
+
+  let history = [];
+
+  async function sendMessage(text){
+    if(!text.trim()) return;
+    addMsg(text, 'user');
+    history.push({role:'user', content: text});
+    input.value = '';
+    const typing = addTyping();
+
+    try{
+      const response = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "claude-sonnet-4-6",
+          max_tokens: 300,
+          system: SYSTEM_PROMPT,
+          messages: history
+        })
+      });
+      const data = await response.json();
+      const reply = (data.content || []).map(b => b.text || '').join('').trim() || 'Entschuldigung, können Sie das nochmals anders formulieren?';
+      typing.remove();
+      addMsg(reply, 'bot');
+      history.push({role:'assistant', content: reply});
+    }catch(err){
+      typing.remove();
+      addMsg('Kurze Störung im Demo-Chat – bitte versuchen Sie es gleich nochmal.', 'bot');
+      console.error(err);
+    }
+  }
+
+  sendbtn.addEventListener('click', () => sendMessage(input.value));
+  input.addEventListener('keydown', (e) => { if(e.key === 'Enter') sendMessage(input.value); });
+  starters.addEventListener('click', (e) => {
+    const btn = e.target.closest('.chip');
+    if(btn){ sendMessage(btn.dataset.msg); }
+  });
+
+  // lead form demo
+  document.getElementById('leadform').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('leadsuccess').classList.add('show');
+    e.target.reset();
+  });
+</script>
+
+</body>
+</html>
