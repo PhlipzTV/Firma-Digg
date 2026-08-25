@@ -39,11 +39,17 @@
 
 /* ---------- tokens ---------- */
 :root{
-  /* --- brand: swap these when the official palette arrives --- */
-  --brand:#c04a1a;         /* fills: white label on this = 4.96:1 */
-  --brand-ink:#a8400f;     /* accent text at body size on --bg = 5.56:1 */
+  /* --- brand, taken from the live vik-composite.com header --- */
+  --brand:#1c3f94;         /* logo and nav navy. White label on this = 9.55:1 */
+  --brand-ink:#17347b;     /* deeper navy for hover and pressed states */
   --brand-on:#ffffff;      /* label colour on a --brand fill */
-  --brand-soft:rgba(192,74,26,.10);
+  --brand-soft:rgba(28,63,148,.09);
+  --brand-tint:#c5d2ee;    /* light navy, for text sitting on a photograph */
+
+  /* the notice yellow. One semantic job only: the announcement bar, which is
+     exactly how the live site uses it. Never decorative. */
+  --signal:#f5c518;
+  --signal-ink:#16191b;    /* on --signal = 12.1:1 */
 
   /* --- neutrals --- */
   --bg:#f2f3f4;
@@ -58,7 +64,7 @@
 
   /* the thermal band stays light, lifted by a wash of --brand rather than
      by inverting to dark, so the page reads light end to end */
-  --band:#e9ebec;
+  --band:#e9ecef;
   --shadow:0 1px 2px rgba(22,25,27,.05), 0 12px 28px -12px rgba(22,25,27,.16);
   --shadow-lift:0 2px 4px rgba(22,25,27,.06), 0 22px 44px -16px rgba(22,25,27,.24);
 
@@ -151,6 +157,21 @@ p{ margin:0; }
 .link-arrow:hover{ border-color:var(--brand-ink); gap:13px; }
 
 /* ---------- header ---------- */
+.notice{
+  background:var(--signal); color:var(--signal-ink);
+  font-size:13.5px; line-height:1.45;
+}
+.notice-in{ display:flex; align-items:center; gap:16px; padding:10px 0; }
+.notice p{ flex:1; }
+.notice a{ text-decoration:underline; text-underline-offset:2px; font-weight:500; }
+.notice button{
+  background:transparent; border:1px solid rgba(22,25,27,.32); border-radius:var(--r);
+  padding:4px 10px; font-size:12.5px; cursor:pointer; flex-shrink:0;
+  transition:background-color .2s var(--ease), border-color .2s var(--ease);
+}
+.notice button:hover{ background:rgba(22,25,27,.09); border-color:rgba(22,25,27,.55); }
+.notice[hidden]{ display:none; }
+
 .hdr{
   position:sticky; top:0; z-index:var(--z-nav);
   height:var(--nav-h);
@@ -191,6 +212,12 @@ p{ margin:0; }
 }
 .icon-btn:hover{ border-color:var(--line-strong); color:var(--ink); background:var(--surface-2); }
 .nav-toggle{ display:none; }
+.lang{ display:flex; gap:1px; background:var(--line-strong); border:1px solid var(--line-strong);
+  border-radius:var(--r); overflow:hidden; flex-shrink:0; }
+.lang a{ padding:7px 9px; font-size:12px; font-weight:500; background:var(--bg); color:var(--ink-3);
+  transition:background-color .2s var(--ease), color .2s var(--ease); }
+.lang a[aria-current="true"]{ background:var(--brand); color:var(--brand-on); }
+.lang a:not([aria-current="true"]):hover{ background:var(--surface-2); color:var(--ink); }
 .sr{
   position:absolute; width:1px; height:1px; margin:-1px; padding:0; border:0;
   overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap;
@@ -233,7 +260,7 @@ p{ margin:0; }
 .frame::after{
   content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
   background:
-    linear-gradient(200deg, rgba(192,74,26,.16), transparent 46%),
+    linear-gradient(200deg, rgba(28,63,148,.22), transparent 46%),
     linear-gradient(0deg, rgba(22,25,27,.52), rgba(22,25,27,.10) 62%);
   mix-blend-mode:multiply;
 }
@@ -313,7 +340,7 @@ p{ margin:0; }
   font-size:12.5px; letter-spacing:.01em; color:var(--brand-ink);
   margin-bottom:auto; padding-bottom:24px; display:block;
 }
-.dv-lead .dv-tag{ color:#fbb597; }
+.dv-lead .dv-tag{ color:var(--brand-tint); }
 @media (max-width:900px){
   .divisions{ grid-template-columns:1fr; }
   .dv-lead{ grid-row:auto; min-height:340px; }
@@ -538,17 +565,29 @@ p{ margin:0; }
 <div id="top-sentinel" aria-hidden="true" style="position:absolute;top:0;height:1px;width:1px;"></div>
 
 <!-- ================= HEADER ================= -->
+<!-- The live site runs an announcement bar in the brand yellow. Kept, because it
+     gives the second brand colour a real job instead of a decorative one. Swap the
+     text for shutdown dates, trade fairs or delivery notices. -->
+<div class="notice" id="notice">
+  <div class="wrap notice-in">
+    <p>We are exhibiting at Kompozyt Expo 2026 in Krakow, 7 to 8 October, booth D41.</p>
+    <button type="button" id="noticeClose">Close</button>
+  </div>
+</div>
+
 <header class="hdr" id="hdr">
   <div class="wrap hdr-in">
     <a class="brand" href="#top" aria-label="VIK-COMPOSITE GmbH, back to top">
+      <!-- TODO swap: the real VIK-COMPOSITE logo mark as inline SVG or an <img>.
+           This navy square is a stand in only. Do not redraw the mark by hand. -->
       <span class="brand-mark" aria-hidden="true"></span>
       <span class="brand-name">VIK-COMPOSITE <span>GmbH</span></span>
     </a>
 
-    <!-- Route map preserved from the live site:
-         Products -> /products/   Thermal Management -> /thermal-management/
-         Industries -> /about-us/market-sectors/   Quality -> /about-us/quality/
-         About us -> /about-us/   Request a quote -> /contact/ -->
+    <!-- The live top level is Company, Consumables, Tools and devices, Equipment,
+         Learning, Thermal Management. This one pager folds the three product areas
+         into a single catalogue and has no Learning section, so the nav below does
+         not yet mirror it. Decide the mapping before wiring real routes. -->
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#products">Products</a>
       <a href="#thermal">Thermal Management</a>
@@ -558,6 +597,10 @@ p{ margin:0; }
     </nav>
 
     <div class="hdr-actions">
+      <nav class="lang" aria-label="Language">
+        <a href="#" aria-current="true">EN</a>
+        <a href="#" hreflang="de">DE</a>
+      </nav>
       <a class="btn btn-primary" href="#contact">Request a quote</a>
       <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav">
         Menu<span class="sr">, open navigation</span>
@@ -572,7 +615,7 @@ p{ margin:0; }
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow rv">Composite process materials</span>
+      <span class="eyebrow rv">Consumables &amp; advanced solutions</span>
       <h1 class="h-display rv" style="--d:70ms">Everything between the mould and the part.</h1>
       <p class="lede rv" style="--d:140ms">
         Vacuum bagging consumables, tooling and thermal insulation, manufactured in Germany under EN 9100:2018.
@@ -608,8 +651,8 @@ p{ margin:0; }
         <div class="fact-l">Production and offices near Stuttgart</div>
       </div>
       <div class="fact rv" style="--d:180ms">
-        <div class="fact-v">EU, CIS and Asia</div>
-        <div class="fact-l">Regions we supply from stock and to order</div>
+        <div class="fact-v mono">3,000,000 m²</div>
+        <div class="fact-l">Advanced materials delivered worldwide each year</div>
       </div>
     </div>
   </div>
@@ -623,7 +666,7 @@ p{ margin:0; }
       <p class="lede">
         We started in welding and metal assembly, then built our own vacuum systems and tooling.
         Both trades still sit in the same workshop, which is why a consumable, a tool and a welded
-        assembly can come from a single order.
+        assembly can come from a single order. We supply across the EU, the CIS states and Asia.
       </p>
     </div>
 
@@ -848,27 +891,26 @@ p{ margin:0; }
 
     <div class="news-grid">
       <article class="news-lead rv">
-        <!-- TODO swap: photograph from the India facility or a signing, 1400x790 landscape. -->
+        <!-- TODO swap: photograph of the new production hall, 1400x790 landscape. -->
         <figure class="frame" style="margin:0">
-          <img src="https://picsum.photos/seed/vik-jbi-aerospace-india-facility/1400/790?grayscale"
-               alt="Composite manufacturing facility" width="1400" height="790" loading="lazy">
+          <img src="https://picsum.photos/seed/vik-new-production-hall/1400/790?grayscale"
+               alt="New production hall near Stuttgart" width="1400" height="790" loading="lazy">
         </figure>
-        <span class="news-date mono">February 2025</span>
-        <h3>A composite manufacturing facility in India, together with JBI Aerospace.</h3>
+        <span class="news-date mono">2026</span>
+        <h3>Our new production facilities are running.</h3>
         <p>
-          The joint venture brings our process materials and tooling knowledge to a local production
-          base serving aerospace, space, wind energy and defence, with the aim of shortening lead
-          times for customers in the region.
+          The additional hall near Stuttgart is launched and in production, adding capacity for
+          converting and for the tooling side of the business.
         </p>
       </article>
 
       <div class="news-side">
         <article class="news-side-item rv" style="--d:80ms">
-          <span class="news-date mono">June 2023</span>
-          <h3>Integral insulation moves into the motorcycle sector.</h3>
+          <span class="news-date mono">February 2025</span>
+          <h3>A composite manufacturing facility in India, with JBI Aerospace.</h3>
           <p>
-            The same insulation approach used on car exhaust systems, adapted to the tighter
-            packaging and higher surface temperatures of a motorcycle installation.
+            The joint venture brings our process materials and tooling knowledge to a local base
+            serving aerospace, space, wind energy and defence.
           </p>
         </article>
         <article class="news-side-item rv" style="--d:140ms">
@@ -906,7 +948,7 @@ p{ margin:0; }
         <li>
           <i class="ph ph-phone" aria-hidden="true"></i>
           <div><div class="ct-k">Telephone</div>
-          <div class="ct-v"><a href="tel:+4971718742923" class="mono">+49 7171 874 2923</a></div></div>
+          <div class="ct-v"><a href="tel:+4971719203800" class="mono">+49 7171 92038-0</a></div></div>
         </li>
         <li>
           <i class="ph ph-envelope-simple" aria-hidden="true"></i>
@@ -990,7 +1032,7 @@ p{ margin:0; }
           <span class="brand-name">VIK-COMPOSITE <span>GmbH</span></span>
         </a>
         <p class="ft-blurb">
-          Consumables, tooling and thermal insulation for composite and metal production.
+          Consumables and advanced solutions for composite and metal production.
           Family managed since 2008.
         </p>
       </div>
@@ -1019,7 +1061,7 @@ p{ margin:0; }
         <h4>Contact</h4>
         <ul>
           <li><a href="#contact">Request a quote</a></li>
-          <li><a href="tel:+4971718742923">+49 7171 874 2923</a></li>
+          <li><a href="tel:+4971719203800">+49 7171 92038-0</a></li>
           <li><a href="mailto:sales@vik-composite.com">sales@vik-composite.com</a></li>
           <li><a href="#contact">How to find us</a></li>
         </ul>
@@ -1080,6 +1122,14 @@ p{ margin:0; }
   });
   nav.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", closeNav); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeNav(); });
+
+  /* ---- announcement bar: dismissible, and it stays dismissed ---- */
+  var notice = document.getElementById("notice");
+  try { if (localStorage.getItem("vik-notice") === "closed") notice.hidden = true; } catch (err) {}
+  document.getElementById("noticeClose").addEventListener("click", function(){
+    notice.hidden = true;
+    try { localStorage.setItem("vik-notice", "closed"); } catch (err) {}
+  });
 
   /* ---- quote form: validate inline, show busy, then confirm ---- */
   var form = document.getElementById("quoteForm");
