@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIK-COMPOSITE GmbH | Composite consumables, tooling and thermal management</title>
+<meta name="description" content="VIK-COMPOSITE GmbH manufactures vacuum bagging consumables, composite tooling and integral thermal insulation in Schwaebisch Gmuend, Germany. Certified to EN 9100:2018.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light only">
+<meta property="og:title" content="VIK-COMPOSITE GmbH">
+<meta property="og:description" content="Vacuum bagging consumables, tooling and thermal insulation, manufactured in Germany under EN 9100:2018.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<!-- Phosphor Icons (official web distribution). Every icon sits beside a text label,
+     so a failed CDN load never removes meaning from the page. -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316191b'/%3E%3Crect x='6' y='6' width='20' height='4' fill='%23f2683a'/%3E%3C/svg%3E">
+<style>
+/* ============================================================================
+   VIK-COMPOSITE  |  redesign proposal
+   Buildless: no framework, no build step, hostable on any static webspace.
+
+   DIALS      DESIGN_VARIANCE 6  |  MOTION_INTENSITY 5  |  VISUAL_DENSITY 5
+   THEME      light only, locked page-wide. No dark variant, no toggle.
+   ACCENT     one only: --brand. Used in every section, nowhere replaced.
+   RADIUS     one only: --r (2px) on cards, buttons, inputs, media. No pills.
+   TYPE       Geist (text) + Geist Mono (part codes, numerals). No serif.
+
+   ---------------------------------------------------------------------------
+   BRAND PALETTE. These four values are the only ones to touch when the
+   official VIK-COMPOSITE colours are supplied. Everything else is a neutral
+   derived from them. --brand needs 4.5:1 against --bg with white button text;
+   --brand-ink is the darker variant used for accent text at body size.
+   --------------------------------------------------------------------------- 
+   ========================================================================== */
+
+/* ---------- tokens ---------- */
+:root{
+  /* --- brand, taken from the live vik-composite.com header --- */
+  --brand:#1c3f94;         /* logo and nav navy. White label on this = 9.55:1 */
+  --brand-ink:#17347b;     /* deeper navy for hover and pressed states */
+  --brand-on:#ffffff;      /* label colour on a --brand fill */
+  --brand-soft:rgba(28,63,148,.09);
+  --brand-tint:#c5d2ee;    /* light navy, for text sitting on a photograph */
+
+  /* the notice yellow. One semantic job only: the announcement bar, which is
+     exactly how the live site uses it. Never decorative. */
+  --signal:#f5c518;
+  --signal-ink:#16191b;    /* on --signal = 12.1:1 */
+
+  /* --- neutrals --- */
+  --bg:#f2f3f4;
+  --surface:#fafbfb;
+  --surface-2:#e7e9ea;
+  --surface-3:#dcdfe1;
+  --line:#d3d7d9;
+  --line-strong:#b6bcbf;
+  --ink:#16191b;
+  --ink-2:#454d52;
+  --ink-3:#5f686e;
+
+  /* the thermal band stays light, lifted by a wash of --brand rather than
+     by inverting to dark, so the page reads light end to end */
+  --band:#e9ecef;
+  --shadow:0 1px 2px rgba(22,25,27,.05), 0 12px 28px -12px rgba(22,25,27,.16);
+  --shadow-lift:0 2px 4px rgba(22,25,27,.06), 0 22px 44px -16px rgba(22,25,27,.24);
+
+  --r:2px;
+  --nav-h:68px;
+  --maxw:1320px;
+  --gut:clamp(20px, 4vw, 56px);
+  --sect:clamp(72px, 9vw, 128px);
+  --ease:cubic-bezier(.16,1,.3,1);
+
+  /* z-index scale, documented so nothing is invented inline */
+  --z-nav:40;
+  --z-panel:35;
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; scroll-padding-top:calc(var(--nav-h) + 16px); }
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Geist','Geist Fallback',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  font-feature-settings:"ss01","cv01";
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+button{ font:inherit; color:inherit; }
+h1,h2,h3,h4{ margin:0; font-weight:600; letter-spacing:-.022em; line-height:1.06; }
+p{ margin:0; }
+::selection{ background:var(--brand); color:var(--brand-on); }
+
+:focus-visible{
+  outline:2px solid var(--brand-ink);
+  outline-offset:3px;
+  border-radius:var(--r);
+}
+
+.wrap{ width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--gut); }
+.mono{ font-family:'Geist Mono','Geist Mono Fallback',ui-monospace,'SF Mono',Menlo,monospace; font-variant-numeric:tabular-nums; }
+.section{ padding-block:var(--sect); }
+.skip{
+  position:absolute; left:-9999px; top:0;
+  background:var(--brand); color:var(--brand-on);
+  padding:12px 18px; z-index:100; border-radius:var(--r);
+}
+.skip:focus{ left:12px; top:12px; }
+
+/* the only small-caps label style on the page. Budget: 2 instances total. */
+.eyebrow{
+  font-family:'Geist Mono','Geist Mono Fallback',ui-monospace,monospace;
+  font-size:11.5px; font-weight:500;
+  text-transform:uppercase; letter-spacing:.16em;
+  color:var(--brand-ink);
+  display:block; margin-bottom:20px;
+}
+
+.h-display{ font-size:clamp(1.95rem, 3.35vw, 3rem); letter-spacing:-.03em; max-width:23ch; }
+.h-sect{ font-size:clamp(1.9rem, 3.4vw, 2.9rem); letter-spacing:-.028em; }
+.lede{ color:var(--ink-2); font-size:clamp(1rem,1.35vw,1.125rem); max-width:62ch; line-height:1.62; }
+
+/* ---------- buttons: one radius, contrast-checked in both modes ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  white-space:nowrap;                  /* labels never wrap to a second line */
+  padding:13px 24px; min-height:46px;
+  border-radius:var(--r); border:1px solid transparent;
+  font-size:14.5px; font-weight:500; letter-spacing:-.005em;
+  cursor:pointer;
+  transition:background-color .25s var(--ease), border-color .25s var(--ease),
+             color .25s var(--ease), transform .18s var(--ease), box-shadow .25s var(--ease);
+}
+.btn-primary{ background:var(--brand); color:var(--brand-on); }
+.btn-primary:hover{ background:var(--brand-ink); box-shadow:var(--shadow); }
+.btn-outline{ border-color:var(--line-strong); color:var(--ink); background:transparent; }
+.btn-outline:hover{ border-color:var(--ink); background:var(--surface-2); }
+.btn:active{ transform:translateY(1px); }
+.btn i{ font-size:16px; }
+
+.link-arrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:14.5px; font-weight:500; color:var(--brand-ink);
+  padding-bottom:2px; border-bottom:1px solid transparent;
+  transition:border-color .25s var(--ease), gap .25s var(--ease);
+}
+.link-arrow:hover{ border-color:var(--brand-ink); gap:13px; }
+
+/* ---------- header ---------- */
+.notice{
+  background:var(--signal); color:var(--signal-ink);
+  font-size:13.5px; line-height:1.45;
+}
+.notice-in{ display:flex; align-items:center; gap:16px; padding:10px 0; }
+.notice p{ flex:1; }
+.notice a{ text-decoration:underline; text-underline-offset:2px; font-weight:500; }
+.notice button{
+  background:transparent; border:1px solid rgba(22,25,27,.32); border-radius:var(--r);
+  padding:4px 10px; font-size:12.5px; cursor:pointer; flex-shrink:0;
+  transition:background-color .2s var(--ease), border-color .2s var(--ease);
+}
+.notice button:hover{ background:rgba(22,25,27,.09); border-color:rgba(22,25,27,.55); }
+.notice[hidden]{ display:none; }
+
+.hdr{
+  position:sticky; top:0; z-index:var(--z-nav);
+  height:var(--nav-h);
+  background:color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s var(--ease), background-color .3s var(--ease);
+}
+.hdr.stuck{ border-bottom-color:var(--line); }
+@supports not (backdrop-filter: blur(2px)){ .hdr{ background:var(--bg); } }
+@media (prefers-reduced-transparency: reduce){
+  .hdr{ background:var(--bg); backdrop-filter:none; -webkit-backdrop-filter:none; }
+}
+.hdr-in{ height:100%; display:flex; align-items:center; gap:20px; }
+.brand{ display:flex; align-items:center; gap:11px; margin-right:auto; flex-shrink:0; }
+.brand-mark{ width:22px; height:22px; background:var(--brand); border-radius:var(--r); flex-shrink:0; }
+.brand-name{ font-size:16px; font-weight:600; letter-spacing:-.02em; }
+.brand-name span{ color:var(--ink-3); font-weight:400; }
+
+.nav{ display:flex; align-items:center; gap:22px; }
+.nav a{
+  font-size:13.5px; color:var(--ink-2); font-weight:450;
+  padding-block:6px; border-bottom:1px solid transparent;
+  transition:color .2s var(--ease), border-color .2s var(--ease);
+  white-space:nowrap;
+}
+.nav a:hover{ color:var(--ink); border-bottom-color:var(--brand); }
+.hdr-actions{ display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.hdr .btn{ padding:9px 17px; min-height:38px; font-size:13.5px; }
+
+.icon-btn{
+  position:relative; height:38px; padding:0 13px; display:inline-flex; align-items:center; justify-content:center;
+  font-size:13px; font-weight:450; letter-spacing:-.005em; white-space:nowrap;
+  background:transparent; border:1px solid var(--line); border-radius:var(--r);
+  cursor:pointer; color:var(--ink-2);
+  transition:border-color .2s var(--ease), color .2s var(--ease), background-color .2s var(--ease);
+}
+.icon-btn:hover{ border-color:var(--line-strong); color:var(--ink); background:var(--surface-2); }
+.nav-toggle{ display:none; }
+.lang{ display:flex; gap:1px; background:var(--line-strong); border:1px solid var(--line-strong);
+  border-radius:var(--r); overflow:hidden; flex-shrink:0; }
+.lang a{ padding:7px 9px; font-size:12px; font-weight:500; background:var(--bg); color:var(--ink-3);
+  transition:background-color .2s var(--ease), color .2s var(--ease); }
+.lang a[aria-current="true"]{ background:var(--brand); color:var(--brand-on); }
+.lang a:not([aria-current="true"]):hover{ background:var(--surface-2); color:var(--ink); }
+.sr{
+  position:absolute; width:1px; height:1px; margin:-1px; padding:0; border:0;
+  overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap;
+}
+
+@media (max-width:1023px){
+  .nav{
+    position:fixed; inset:var(--nav-h) 0 auto 0; z-index:var(--z-panel);
+    flex-direction:column; align-items:stretch; gap:0;
+    background:var(--bg); border-bottom:1px solid var(--line);
+    padding:8px var(--gut) 24px;
+    transform:translateY(-8px); opacity:0; pointer-events:none;
+    transition:opacity .22s var(--ease), transform .22s var(--ease);
+  }
+  .nav.open{ transform:translateY(0); opacity:1; pointer-events:auto; }
+  .nav a{ font-size:17px; padding:15px 0; border-bottom:1px solid var(--line); color:var(--ink); }
+  .nav a:last-child{ border-bottom:0; }
+  .nav-toggle{ display:inline-flex; }
+  .hdr .btn-primary{ display:none; }
+}
+/* below 430px the wordmark plus both controls no longer fit on one row */
+@media (max-width:430px){
+  .hdr-in{ gap:12px; }
+  .brand{ gap:9px; }
+  .brand-name{ font-size:15px; }
+  .brand-name span{ display:none; }
+  .icon-btn{ padding:0 11px; font-size:12.5px; }
+}
+
+/* ---------- media frames: graphite duotone so any photo reads as material ---------- */
+.frame{
+  position:relative; overflow:hidden; border-radius:var(--r);
+  background:var(--surface-3);        /* visible ground if a photo fails to load */
+  isolation:isolate;
+}
+.frame img{
+  width:100%; height:100%; object-fit:cover;
+  filter:grayscale(1) contrast(1.06) brightness(.97);
+}
+.frame::after{
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:
+    linear-gradient(200deg, rgba(28,63,148,.22), transparent 46%),
+    linear-gradient(0deg, rgba(22,25,27,.52), rgba(22,25,27,.10) 62%);
+  mix-blend-mode:multiply;
+}
+
+/* ---------- 1. hero: asymmetric split ---------- */
+.hero{
+  padding-top:clamp(40px, 4.6vw, 72px);  /* cap: never floats content mid-viewport */
+  padding-bottom:clamp(56px, 7vw, 104px);
+}
+.hero-grid{
+  display:grid; gap:clamp(32px, 5vw, 72px);
+  grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+  align-items:center;
+}
+.hero-copy{ max-width:none; }
+.hero h1{ margin-bottom:22px; }
+.hero .lede{ max-width:52ch; margin-bottom:34px; }
+.hero-cta{ display:flex; flex-wrap:wrap; gap:12px; }
+.hero-media{ aspect-ratio:1/1; min-height:320px; }
+
+@media (max-width:900px){
+  .hero-grid{ grid-template-columns:1fr; gap:36px; }
+  .hero-copy{ max-width:none; }
+  .hero-media{ aspect-ratio:16/10; min-height:0; }
+}
+
+/* ---------- 2. credentials: hairline fact strip ---------- */
+.facts{ border-top:1px solid var(--line); }
+.facts-grid{
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:1px; background:var(--line);
+}
+.fact{ background:var(--bg); padding:30px 26px 30px 0; }
+.fact:not(:first-child){ padding-left:26px; }
+.fact-v{ font-size:clamp(1.2rem,1.75vw,1.55rem); font-weight:500; letter-spacing:-.02em;
+  line-height:1.2; min-height:calc(2 * 1.2em); }
+.fact-l{ margin-top:9px; font-size:13.5px; color:var(--ink-3); line-height:1.45; }
+@media (max-width:860px){
+  .facts-grid{ grid-template-columns:repeat(2,1fr); }
+  .fact{ padding:24px 20px; }
+  .fact:not(:first-child){ padding-left:20px; }
+}
+@media (max-width:460px){ .facts-grid{ grid-template-columns:1fr; } }
+
+/* ---------- 3. divisions: asymmetric bento, 3 cells ---------- */
+.div-head{ margin-bottom:clamp(36px,4vw,56px); }
+.div-head h2{ max-width:17ch; }
+.div-head p{ margin-top:18px; }
+.divisions{
+  display:grid; gap:16px;
+  grid-template-columns:1.45fr 1fr;
+  grid-template-rows:auto auto;
+}
+.dv{
+  position:relative; border-radius:var(--r); overflow:hidden;
+  border:1px solid var(--line); padding:32px;
+  display:flex; flex-direction:column; justify-content:flex-end;
+  min-height:260px;
+  transition:border-color .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.dv:hover{ border-color:var(--line-strong); transform:translateY(-3px); box-shadow:var(--shadow-lift); }
+.dv-lead{ grid-row:span 2; padding:0; border:0; min-height:420px; }
+.dv-lead .frame{ position:absolute; inset:0; border-radius:var(--r); }
+.dv-lead .dv-body{ position:relative; z-index:2; padding:32px; color:#f2f3f4; }
+.dv-lead .dv-body h3{ color:#fff; }
+.dv-lead .dv-body p{ color:rgba(242,243,244,.82); }
+.dv-tint{ background:var(--surface); }
+.dv-tint-2{
+  background:
+    radial-gradient(120% 100% at 100% 0%, var(--brand-soft), transparent 62%),
+    var(--surface);
+}
+.dv h3{ font-size:1.3rem; margin-bottom:10px; }
+.dv p{ font-size:14.5px; color:var(--ink-2); line-height:1.6; max-width:44ch; }
+.dv-tag{
+  font-weight:500;
+  font-size:12.5px; letter-spacing:.01em; color:var(--brand-ink);
+  margin-bottom:auto; padding-bottom:24px; display:block;
+}
+.dv-lead .dv-tag{ color:var(--brand-tint); }
+@media (max-width:900px){
+  .divisions{ grid-template-columns:1fr; }
+  .dv-lead{ grid-row:auto; min-height:340px; }
+  .dv{ min-height:0; padding:26px; }
+  .dv-lead .dv-body{ padding:26px; }
+}
+
+/* ---------- 4. products: sticky aside + grouped catalogue ---------- */
+.prod{ background:var(--surface); border-block:1px solid var(--line); }
+.prod-grid{
+  display:grid; gap:clamp(36px,5vw,80px);
+  grid-template-columns:minmax(0,380px) minmax(0,1fr);
+  align-items:start;
+}
+.prod-aside{ position:sticky; top:calc(var(--nav-h) + 40px); }
+.prod-aside h2{ font-size:clamp(1.5rem,2.1vw,1.95rem); letter-spacing:-.024em; }
+.prod-aside p{ margin:18px 0 28px; color:var(--ink-2); font-size:15.5px; }
+.pgroup + .pgroup{ margin-top:40px; }
+.pgroup h3{
+  font-size:14px; font-weight:500; color:var(--ink-3);
+  padding-bottom:12px; margin-bottom:18px; border-bottom:1px solid var(--line);
+}
+.pitems{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.pitem{
+  display:flex; flex-direction:column; gap:5px;
+  padding:15px 16px; min-height:74px; justify-content:flex-end;
+  border:1px solid var(--line); border-radius:var(--r);
+  background:var(--bg);
+  transition:border-color .25s var(--ease), background-color .25s var(--ease), transform .25s var(--ease);
+}
+.pitem:hover{ border-color:var(--brand); background:var(--brand-soft); transform:translateY(-2px); }
+.pitem-code{ font-size:11px; letter-spacing:.08em; color:var(--brand-ink); text-transform:uppercase; }
+.pitem-name{ font-size:14.5px; font-weight:450; letter-spacing:-.01em; }
+@media (max-width:1100px){ .pitems{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:900px){
+  .prod-grid{ grid-template-columns:1fr; }
+  .prod-aside{ position:static; }
+  .pitems{ grid-template-columns:repeat(3,1fr); }
+}
+@media (max-width:640px){ .pitems{ grid-template-columns:repeat(2,1fr); } }
+
+/* ---------- 5. thermal: the one deliberate colour block ---------- */
+.thermal{
+  background:
+    radial-gradient(90% 130% at 88% 8%, var(--brand-soft), transparent 58%),
+    var(--band);
+  border-block:1px solid var(--line);
+  padding-block:clamp(80px,10vw,140px);
+}
+.thermal-grid{
+  display:grid; gap:clamp(36px,5vw,72px);
+  grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  align-items:center;
+}
+.thermal h2{ margin-bottom:20px; }
+.thermal p{ color:var(--ink-2); font-size:clamp(1rem,1.3vw,1.1rem); max-width:52ch; }
+.thermal-media{ aspect-ratio:5/4; }
+.chiprow{ display:flex; flex-wrap:wrap; gap:8px; margin-top:32px; }
+.chip{
+  font-family:'Geist Mono','Geist Mono Fallback',ui-monospace,monospace;
+  font-size:12px; letter-spacing:.02em;
+  padding:8px 13px; border:1px solid var(--line-strong); border-radius:var(--r);
+  color:var(--ink-2); background:var(--surface);
+}
+.thermal-note{
+  margin-top:34px; padding-top:26px; border-top:1px solid var(--line-strong);
+  display:flex; align-items:baseline; gap:16px; flex-wrap:wrap;
+}
+.thermal-note strong{
+  font-family:'Geist Mono','Geist Mono Fallback',ui-monospace,monospace;
+  font-size:1.55rem; font-weight:500; color:var(--brand-ink);
+}
+.thermal-note span{ color:var(--ink-2); font-size:14.5px; max-width:38ch; }
+@media (max-width:900px){ .thermal-grid{ grid-template-columns:1fr; } }
+
+/* ---------- 6. industries: scroll-snap gallery ---------- */
+.ind-head{ margin-bottom:34px; }
+.ind-head h2{ max-width:17ch; }
+.ind-head p{ margin-top:18px; }
+.rail{
+  display:grid; grid-auto-flow:column; grid-auto-columns:clamp(220px,24vw,290px);
+  gap:16px; overflow-x:auto; scroll-snap-type:x mandatory;
+  padding-bottom:18px; margin-inline:calc(var(--gut) * -1); padding-inline:var(--gut);
+  scrollbar-width:thin; scrollbar-color:var(--line-strong) transparent;
+}
+.rail::-webkit-scrollbar{ height:5px; }
+.rail::-webkit-scrollbar-thumb{ background:var(--line-strong); border-radius:var(--r); }
+.rail::-webkit-scrollbar-track{ background:var(--surface-2); }
+.ind-card{ scroll-snap-align:start; }
+.ind-card .frame{ aspect-ratio:3/4; margin-bottom:14px; }
+.ind-card h3{ font-size:1.05rem; margin-bottom:6px; }
+.ind-card p{ font-size:13.5px; color:var(--ink-3); line-height:1.5; }
+
+/* ---------- 7. quality: statement + divided list ---------- */
+.qual-grid{
+  display:grid; gap:clamp(36px,5vw,72px);
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:start;
+}
+.cert{
+  margin-top:30px; padding:24px; border:1px solid var(--line);
+  border-left:2px solid var(--brand); border-radius:var(--r); background:var(--surface);
+}
+.cert-t{ font-size:1.05rem; font-weight:500; margin-bottom:6px; }
+.cert-d{ font-size:14px; color:var(--ink-2); }
+.steps{ list-style:none; margin:0; padding:0; }
+.steps li{ padding:24px 0; border-bottom:1px solid var(--line); }
+.steps li:first-child{ padding-top:0; }
+.steps li:last-child{ border-bottom:0; padding-bottom:0; }
+.steps h3{ font-size:1.15rem; margin-bottom:8px; }
+.steps p{ font-size:14.5px; color:var(--ink-2); max-width:50ch; }
+@media (max-width:900px){ .qual-grid{ grid-template-columns:1fr; } }
+
+/* ---------- 8. news: editorial pair ---------- */
+.news{ background:var(--surface); border-block:1px solid var(--line); }
+.news-grid{
+  display:grid; gap:clamp(28px,4vw,56px);
+  grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+  align-items:start; margin-top:38px;
+}
+.news-lead .frame{ aspect-ratio:16/9; margin-bottom:20px; }
+.news-date{ font-size:12.5px; color:var(--ink-3); letter-spacing:.03em; margin-bottom:9px; display:block; }
+.news-lead h3{ font-size:clamp(1.25rem,2.2vw,1.7rem); margin-bottom:12px; letter-spacing:-.025em; }
+.news-lead p{ color:var(--ink-2); font-size:15px; max-width:56ch; margin-bottom:18px; }
+.news-side h3{ font-size:1.1rem; margin-bottom:10px; }
+.news-side p{ color:var(--ink-2); font-size:14.5px; margin-bottom:16px; }
+.news-side-item{ padding:26px 0; border-top:1px solid var(--line); }
+.news-side-item:first-child{ padding-top:0; border-top:0; }
+@media (max-width:860px){ .news-grid{ grid-template-columns:1fr; } }
+
+/* ---------- 9. contact: split ---------- */
+.ct-grid{
+  display:grid; gap:clamp(36px,5vw,80px);
+  grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  align-items:start;
+}
+.ct-list{ list-style:none; margin:34px 0 0; padding:0; }
+.ct-list li{ display:flex; gap:14px; padding:18px 0; border-bottom:1px solid var(--line); }
+.ct-list li:first-child{ border-top:1px solid var(--line); }
+.ct-list i{ font-size:19px; color:var(--brand-ink); margin-top:2px; flex-shrink:0; }
+.ct-k{ font-size:12.5px; color:var(--ink-3); margin-bottom:3px; }
+.ct-v{ font-size:15.5px; font-weight:450; }
+.ct-v a:hover{ color:var(--brand-ink); }
+
+.form{ background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:clamp(24px,3vw,36px); }
+.field{ display:flex; flex-direction:column; gap:8px; margin-bottom:20px; }
+.field label{ font-size:13.5px; font-weight:500; color:var(--ink); }
+.field .hint{ font-size:12.5px; color:var(--ink-3); }
+.field input, .field textarea, .field select{
+  font:inherit; font-size:15px; color:var(--ink);
+  background:var(--bg); border:1px solid var(--line-strong); border-radius:var(--r);
+  padding:12px 14px; width:100%;
+  transition:border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.field input::placeholder, .field textarea::placeholder{ color:var(--ink-3); opacity:1; }
+.field input:focus, .field textarea:focus, .field select:focus{
+  outline:none; border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-soft);
+}
+.field textarea{ resize:vertical; min-height:120px; }
+.field .err{ font-size:12.5px; color:var(--brand-ink); font-weight:500; display:none; }
+.field.invalid input, .field.invalid textarea{ border-color:var(--brand-ink); }
+.field.invalid .err{ display:block; }
+.form-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.form-foot{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:6px; }
+.form-foot .hint{ font-size:12.5px; color:var(--ink-3); max-width:34ch; }
+.btn[data-busy="true"]{ opacity:.72; pointer-events:none; }
+.form-msg{
+  margin-top:18px; padding:14px 16px; border-radius:var(--r);
+  border:1px solid var(--brand); background:var(--brand-soft);
+  font-size:14.5px; display:flex; gap:10px; align-items:flex-start;
+}
+.form-msg i{ color:var(--brand-ink); font-size:18px; margin-top:1px; }
+.form-msg[hidden]{ display:none; }
+@media (max-width:640px){ .form-row{ grid-template-columns:1fr; gap:0; } }
+@media (max-width:900px){ .ct-grid{ grid-template-columns:1fr; } }
+
+/* ---------- footer ---------- */
+.ft{ border-top:1px solid var(--line); padding-block:clamp(48px,6vw,80px) 34px; }
+.ft-grid{
+  display:grid; gap:36px;
+  grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));
+  padding-bottom:44px;
+}
+.ft-blurb{ color:var(--ink-3); font-size:14px; max-width:38ch; margin-top:16px; }
+.ft h4{ font-size:12.5px; font-weight:500; color:var(--ink-3); text-transform:none; margin-bottom:16px; }
+.ft ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:11px; }
+.ft ul a{ font-size:14.5px; color:var(--ink-2); transition:color .2s var(--ease); }
+.ft ul a:hover{ color:var(--brand-ink); }
+.ft-bot{
+  border-top:1px solid var(--line); padding-top:26px;
+  display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;
+  font-size:13px; color:var(--ink-3);
+}
+.ft-bot a:hover{ color:var(--ink); }
+@media (max-width:860px){ .ft-grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width:520px){ .ft-grid{ grid-template-columns:1fr; gap:30px; } }
+
+/* ---------- motion: MOTION_INTENSITY 5 -----------------------------------
+   Every animation here answers to one of hierarchy / feedback / state change.
+   Driven by IntersectionObserver and CSS transitions only. No scroll listener.
+   ----------------------------------------------------------------------- */
+.rv{
+  opacity:0; transform:translateY(18px);
+  transition:opacity .62s var(--ease), transform .62s var(--ease);
+  transition-delay:var(--d,0ms);
+}
+.rv.in{ opacity:1; transform:none; }
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{
+    animation-duration:.001ms !important; animation-iteration-count:1 !important;
+    transition-duration:.001ms !important; scroll-behavior:auto !important;
+  }
+  .rv{ opacity:1; transform:none; }
+  .rail{ scroll-snap-type:none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="top-sentinel" aria-hidden="true" style="position:absolute;top:0;height:1px;width:1px;"></div>
+
+<!-- ================= HEADER ================= -->
+<!-- The live site runs an announcement bar in the brand yellow. Kept, because it
+     gives the second brand colour a real job instead of a decorative one. Swap the
+     text for shutdown dates, trade fairs or delivery notices. -->
+<div class="notice" id="notice">
+  <div class="wrap notice-in">
+    <p>We are exhibiting at Kompozyt Expo 2026 in Krakow, 7 to 8 October, booth D41.</p>
+    <button type="button" id="noticeClose">Close</button>
+  </div>
+</div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#top" aria-label="VIK-COMPOSITE GmbH, back to top">
+      <!-- TODO swap: the real VIK-COMPOSITE logo mark as inline SVG or an <img>.
+           This navy square is a stand in only. Do not redraw the mark by hand. -->
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">VIK-COMPOSITE <span>GmbH</span></span>
+    </a>
+
+    <!-- The live top level is Company, Consumables, Tools and devices, Equipment,
+         Learning, Thermal Management. This one pager folds the three product areas
+         into a single catalogue and has no Learning section, so the nav below does
+         not yet mirror it. Decide the mapping before wiring real routes. -->
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#products">Products</a>
+      <a href="#thermal">Thermal Management</a>
+      <a href="#industries">Industries</a>
+      <a href="#quality">Quality</a>
+      <a href="#about">About us</a>
+    </nav>
+
+    <div class="hdr-actions">
+      <nav class="lang" aria-label="Language">
+        <a href="#" aria-current="true">EN</a>
+        <a href="#" hreflang="de">DE</a>
+      </nav>
+      <a class="btn btn-primary" href="#contact">Request a quote</a>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav">
+        Menu<span class="sr">, open navigation</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 1. HERO (asymmetric split) ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow rv">Consumables &amp; advanced solutions</span>
+      <h1 class="h-display rv" style="--d:70ms">Everything between the mould and the part.</h1>
+      <p class="lede rv" style="--d:140ms">
+        Vacuum bagging consumables, tooling and thermal insulation, manufactured in Germany under EN 9100:2018.
+      </p>
+      <div class="hero-cta rv" style="--d:210ms">
+        <a class="btn btn-primary" href="#contact">Request a quote</a>
+        <a class="btn btn-outline" href="#products">Browse products</a>
+      </div>
+    </div>
+
+    <!-- TODO swap: shop floor photograph, vacuum bag being sealed over a laminate. 1400x1750, portrait. -->
+    <figure class="frame hero-media rv" style="--d:120ms;margin:0">
+      <img src="https://picsum.photos/seed/vik-vacuum-bag-layup/1400/1750?grayscale"
+           alt="Vacuum bagging film being sealed over a composite lay-up" width="1400" height="1750" fetchpriority="high">
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 2. CREDENTIALS (hairline fact strip) ================= -->
+<section class="facts" aria-label="Company credentials">
+  <div class="wrap">
+    <div class="facts-grid">
+      <div class="fact rv">
+        <div class="fact-v mono">2008</div>
+        <div class="fact-l">Founded, family managed ever since</div>
+      </div>
+      <div class="fact rv" style="--d:60ms">
+        <div class="fact-v mono">EN 9100:2018</div>
+        <div class="fact-l">Aerospace quality system, certified by DEKRA</div>
+      </div>
+      <div class="fact rv" style="--d:120ms">
+        <div class="fact-v">Schwäbisch Gmünd</div>
+        <div class="fact-l">Production and offices near Stuttgart</div>
+      </div>
+      <div class="fact rv" style="--d:180ms">
+        <div class="fact-v mono">3,000,000 m²</div>
+        <div class="fact-l">Advanced materials delivered worldwide each year</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. DIVISIONS (asymmetric bento, 3 cells) ================= -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="div-head rv">
+      <h2 class="h-sect">Three divisions under one roof.</h2>
+      <p class="lede">
+        We started in welding and metal assembly, then built our own vacuum systems and tooling.
+        Both trades still sit in the same workshop, which is why a consumable, a tool and a welded
+        assembly can come from a single order. We supply across the EU, the CIS states and Asia.
+      </p>
+    </div>
+
+    <div class="divisions">
+      <!-- TODO swap: wide shot of the production hall with tooling in the foreground. 1100x1400, portrait. -->
+      <article class="dv dv-lead rv">
+        <figure class="frame" style="margin:0">
+          <img src="https://picsum.photos/seed/vik-composite-production-hall/1100/1400?grayscale"
+               alt="Composite production hall with tooling and vacuum equipment" width="1100" height="1400" loading="lazy">
+        </figure>
+        <div class="dv-body">
+          <span class="dv-tag">Composites</span>
+          <h3>Consumables, equipment and tooling</h3>
+          <p>
+            Vacuum films, peel plies, sealant tapes and release systems, alongside resin traps,
+            vacuum stations and the tools that hold a part while it cures.
+          </p>
+        </div>
+      </article>
+
+      <article class="dv dv-tint rv" style="--d:80ms">
+        <span class="dv-tag">Thermal management</span>
+        <h3>Integral insulation</h3>
+        <p>
+          Custom insulation for temperature critical exhaust components, built to the geometry
+          of the part rather than wrapped around it.
+        </p>
+      </article>
+
+      <article class="dv dv-tint-2 rv" style="--d:160ms">
+        <span class="dv-tag">Metal</span>
+        <h3>Prototypes and small series</h3>
+        <p>
+          TIG and MIG welding in stainless steel, aluminium, titanium and Inconel, with tube
+          forming, sawing, sandblasting, grinding and deburring in house.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. PRODUCTS (sticky aside + grouped catalogue) ================= -->
+<section class="section prod" id="products">
+  <div class="wrap prod-grid">
+    <aside class="prod-aside rv">
+      <span class="eyebrow">Product range</span>
+      <h2 class="h-sect">Eighteen families of process material.</h2>
+      <p>
+        Stocked lines carry a VIK code. Everything else is cut, wound or assembled to the width,
+        length and temperature class you specify.
+      </p>
+      <a class="link-arrow" href="#contact">
+        Request a quote
+        <i class="ph ph-arrow-right" aria-hidden="true"></i>
+      </a>
+    </aside>
+
+    <div class="prod-body">
+      <div class="pgroup rv">
+        <h3>Bagging and sealing</h3>
+        <div class="pitems">
+          <div class="pitem"><span class="pitem-code mono">SK2VF</span><span class="pitem-name">Vacuum films</span></div>
+          <div class="pitem"><span class="pitem-code mono">SK2RF</span><span class="pitem-name">Release films</span></div>
+          <div class="pitem"><span class="pitem-code mono">SK2ST</span><span class="pitem-name">Sealant tapes</span></div>
+          <div class="pitem"><span class="pitem-code mono">SK2AT</span><span class="pitem-name">Adhesive tapes</span></div>
+          <div class="pitem"><span class="pitem-code mono">SK2BB</span><span class="pitem-name">Bleeder and breather</span></div>
+          <div class="pitem"><span class="pitem-name">Fixture materials</span></div>
+        </div>
+      </div>
+
+      <div class="pgroup rv" style="--d:70ms">
+        <h3>Release and lay-up</h3>
+        <div class="pitems">
+          <div class="pitem"><span class="pitem-code mono">SK2PP</span><span class="pitem-name">Peel plies</span></div>
+          <div class="pitem"><span class="pitem-code mono">SK2RE</span><span class="pitem-name">Release fabrics</span></div>
+          <div class="pitem"><span class="pitem-name">Mould releases</span></div>
+          <div class="pitem"><span class="pitem-name">Tool releases</span></div>
+          <div class="pitem"><span class="pitem-name">Cleaners and sealers</span></div>
+          <div class="pitem"><span class="pitem-name">Rubber and silicone</span></div>
+        </div>
+      </div>
+
+      <div class="pgroup rv" style="--d:140ms">
+        <h3>Infusion, tooling and hardware</h3>
+        <div class="pitems">
+          <div class="pitem"><span class="pitem-name">Infusion materials</span></div>
+          <div class="pitem"><span class="pitem-name">Resin traps</span></div>
+          <div class="pitem"><span class="pitem-name">Vacuum stations</span></div>
+          <div class="pitem"><span class="pitem-name">Vacuum hoses</span></div>
+          <div class="pitem"><span class="pitem-name">Valves, connectors and manometers</span></div>
+          <div class="pitem"><span class="pitem-name">Tooling materials</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. THERMAL MANAGEMENT (the one colour block) ================= -->
+<section class="thermal" id="thermal">
+  <div class="wrap thermal-grid">
+    <div>
+      <h2 class="h-sect rv">Built to the part, not wrapped around it.</h2>
+      <p class="rv" style="--d:120ms">
+        Integral insulation keeps heat inside the exhaust gas path. It protects the components
+        sitting next to it, brings catalytic converters up to working temperature sooner, and
+        lowers the temperature in the engine bay.
+      </p>
+
+      <div class="chiprow rv" style="--d:180ms">
+        <span class="chip">Exhaust systems</span>
+        <span class="chip">Manifolds</span>
+        <span class="chip">Turbochargers</span>
+        <span class="chip">Catalytic converters</span>
+        <span class="chip">Mufflers</span>
+        <span class="chip">Particulate filters</span>
+      </div>
+
+      <div class="thermal-note rv" style="--d:240ms">
+        <strong>15+ years</strong>
+        <span>of series and motorsport work on temperature critical assemblies.</span>
+      </div>
+    </div>
+
+    <!-- TODO swap: close photograph of an insulated manifold or turbocharger shroud. 1500x1200, landscape. -->
+    <figure class="frame thermal-media rv" style="--d:120ms;margin:0">
+      <img src="https://picsum.photos/seed/vik-insulated-exhaust-manifold/1500/1200?grayscale"
+           alt="Exhaust manifold fitted with integral thermal insulation" width="1500" height="1200" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 6. INDUSTRIES (scroll-snap gallery) ================= -->
+<section class="section" id="industries">
+  <div class="wrap">
+    <div class="ind-head rv">
+      <h2 class="h-sect">Where our materials end up.</h2>
+      <p class="lede">
+        Aerospace sets the qualification bar. The other sectors benefit from the paperwork
+        that comes with it.
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="rail rv" tabindex="0" role="group" aria-label="Industries we supply, scrollable">
+      <!-- TODO swap all seven: 700x900 portrait photographs, one per sector. -->
+      <article class="ind-card">
+        <figure class="frame" style="margin:0"><img src="https://picsum.photos/seed/vik-aerospace-structure/700/900?grayscale" alt="Aerospace composite structure" width="700" height="900" loading="lazy"></figure>
+        <h3>Aerospace</h3><p>Materials approved by leading aerospace customers, backed by EN 9100 documentation.</p>
+      </article>
+      <article class="ind-card">
+        <figure class="frame" style="margin:0"><img src="https://picsum.photos/seed/vik-automotive-bodywork/700/900?grayscale" alt="Automotive composite bodywork" width="700" height="900" loading="lazy"></figure>
+        <h3>Automotive</h3><p>Series and prototype parts, plus the thermal insulation that sits around them.</p>
+      </article>
+      <article class="ind-card">
+        <figure class="frame" style="margin:0"><img src="https://picsum.photos/seed/vik-marine-hull-mould/700/900?grayscale" alt="Marine hull mould" width="700" height="900" loading="lazy"></figure>
+        <h3>Marine</h3><p>Wide format films and infusion materials for hulls, decks and large mouldings.</p>
+      </article>
+      <article class="ind-card">
+        <figure class="frame" style="margin:0"><img src="https://picsum.photos/seed/vik-wind-turbine-blade/700/900?grayscale" alt="Wind turbine blade production" width="700" height="900" loading="lazy"></figure>
+        <h3>Wind energy</h3><p>Consumables specified for blade lengths where a single bag has to hold for hours.</p>
+      </article>
+      <article class="ind-card">
+        <figure class="frame" style="margin:0"><img src="https://picsum.photos/seed/vik-composites-research-lab/700/900?grayscale" alt="Composites research laboratory" width="700" height="900" loading="lazy"></figure>
+        <h3>Research and development</h3><p>Small quantities and sample rolls for institutes running process trials.</p>
+      </article>
+      <article class="ind-card">
+        <figure class="frame" style="margin:0"><img src="https://picsum.photos/seed/vik-glass-industry-furnace/700/900?grayscale" alt="Glass industry production" width="700" height="900" loading="lazy"></figure>
+        <h3>Glass industry</h3><p>High temperature textiles and release systems for glass handling and forming.</p>
+      </article>
+      <article class="ind-card">
+        <figure class="frame" style="margin:0"><img src="https://picsum.photos/seed/vik-master-model-milling/700/900?grayscale" alt="Master model being milled" width="700" height="900" loading="lazy"></figure>
+        <h3>Master models</h3><p>Tooling boards, pastes and sealers for model and plug construction.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. QUALITY (statement + divided list) ================= -->
+<section class="section" id="quality">
+  <div class="wrap qual-grid">
+    <div class="rv">
+      <h2 class="h-sect">Aerospace paperwork on every order.</h2>
+      <p class="lede" style="margin-top:20px">
+        Running one quality system across the whole workshop is simpler than running two.
+        A marine customer gets the same batch traceability an airframer asks for.
+      </p>
+      <div class="cert">
+        <div class="cert-t">EN 9100:2018</div>
+        <div class="cert-d">
+          Certified by DEKRA Certification GmbH for the development, production and supply of
+          products, materials, tools and equipment for the composite and metal processing industries.
+        </div>
+      </div>
+    </div>
+
+    <ol class="steps rv" style="--d:100ms">
+      <li>
+        <h3>Specify</h3>
+        <p>You send the process, the cure temperature and the geometry. We come back with the material class and the format, not a catalogue.</p>
+      </li>
+      <li>
+        <h3>Manufacture</h3>
+        <p>Films, tapes and fabrics are cut and wound to your width and length. Tools and welded assemblies are built in the same hall.</p>
+      </li>
+      <li>
+        <h3>Verify</h3>
+        <p>Batch records, certificates of conformity and release documentation travel with the goods.</p>
+      </li>
+      <li>
+        <h3>Supply</h3>
+        <p>Stocked lines ship from Schwäbisch Gmünd. Repeat volumes can be scheduled as call offs.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= 8. NEWS (editorial pair) ================= -->
+<section class="section news" id="news">
+  <div class="wrap">
+    <h2 class="h-sect rv">Recent work.</h2>
+
+    <div class="news-grid">
+      <article class="news-lead rv">
+        <!-- TODO swap: photograph of the new production hall, 1400x790 landscape. -->
+        <figure class="frame" style="margin:0">
+          <img src="https://picsum.photos/seed/vik-new-production-hall/1400/790?grayscale"
+               alt="New production hall near Stuttgart" width="1400" height="790" loading="lazy">
+        </figure>
+        <span class="news-date mono">2026</span>
+        <h3>Our new production facilities are running.</h3>
+        <p>
+          The additional hall near Stuttgart is launched and in production, adding capacity for
+          converting and for the tooling side of the business.
+        </p>
+      </article>
+
+      <div class="news-side">
+        <article class="news-side-item rv" style="--d:80ms">
+          <span class="news-date mono">February 2025</span>
+          <h3>A composite manufacturing facility in India, with JBI Aerospace.</h3>
+          <p>
+            The joint venture brings our process materials and tooling knowledge to a local base
+            serving aerospace, space, wind energy and defence.
+          </p>
+        </article>
+        <article class="news-side-item rv" style="--d:140ms">
+          <h3>Earlier announcements.</h3>
+          <p>
+            Product releases, trade fair dates and certification updates are collected on the
+            news page.
+          </p>
+          <a class="link-arrow" href="#news">
+            Open the archive
+            <i class="ph ph-arrow-right" aria-hidden="true"></i>
+          </a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 9. CONTACT (split) ================= -->
+<section class="section" id="contact">
+  <div class="wrap ct-grid">
+    <div class="rv">
+      <h2 class="h-sect">Tell us what you are laminating.</h2>
+      <p class="lede" style="margin-top:18px">
+        Process, cure temperature and part size are usually enough for us to quote. If you are
+        not sure yet, send the drawing and we will work backwards from it.
+      </p>
+
+      <ul class="ct-list">
+        <li>
+          <i class="ph ph-map-pin" aria-hidden="true"></i>
+          <div><div class="ct-k">Address</div>
+          <div class="ct-v">Forststraße 31, 73529 Schwäbisch Gmünd, Germany</div></div>
+        </li>
+        <li>
+          <i class="ph ph-phone" aria-hidden="true"></i>
+          <div><div class="ct-k">Telephone</div>
+          <div class="ct-v"><a href="tel:+4971719203800" class="mono">+49 7171 92038-0</a></div></div>
+        </li>
+        <li>
+          <i class="ph ph-envelope-simple" aria-hidden="true"></i>
+          <div><div class="ct-k">Email</div>
+          <div class="ct-v"><a href="mailto:sales@vik-composite.com">sales@vik-composite.com</a></div></div>
+        </li>
+        <li>
+          <i class="ph ph-clock" aria-hidden="true"></i>
+          <div><div class="ct-k">Office hours</div>
+          <div class="ct-v">Monday to Friday, 09:00 to 18:00</div></div>
+        </li>
+      </ul>
+    </div>
+
+    <form class="form rv" id="quoteForm" style="--d:100ms" novalidate>
+      <div class="form-row">
+        <div class="field" data-field>
+          <label for="f-name">Name</label>
+          <input type="text" id="f-name" name="name" autocomplete="name" required>
+          <span class="err" id="e-name" role="alert">Please enter your name.</span>
+        </div>
+        <div class="field" data-field>
+          <label for="f-company">Company</label>
+          <input type="text" id="f-company" name="company" autocomplete="organization" required>
+          <span class="err" id="e-company" role="alert">Please enter your company.</span>
+        </div>
+      </div>
+
+      <div class="field" data-field>
+        <label for="f-email">Work email</label>
+        <input type="email" id="f-email" name="email" autocomplete="email" required>
+        <span class="hint">We reply from sales@vik-composite.com, usually within one working day.</span>
+        <span class="err" id="e-email" role="alert">Please enter a valid email address.</span>
+      </div>
+
+      <div class="field" data-field>
+        <label for="f-sector">Sector</label>
+        <select id="f-sector" name="sector">
+          <option value="">No preference</option>
+          <option>Aerospace</option>
+          <option>Automotive</option>
+          <option>Marine</option>
+          <option>Wind energy</option>
+          <option>Research and development</option>
+          <option>Glass industry</option>
+          <option>Master models</option>
+        </select>
+      </div>
+
+      <div class="field" data-field>
+        <label for="f-msg">What do you need</label>
+        <textarea id="f-msg" name="message" rows="5" required></textarea>
+        <span class="hint">Process, cure temperature, part size, quantity.</span>
+        <span class="err" id="e-msg" role="alert">Please describe what you need.</span>
+      </div>
+
+      <div class="form-foot">
+        <button class="btn btn-primary" type="submit" id="submitBtn">
+          <span id="submitLabel">Send request</span>
+        </button>
+        <span class="hint">This demo does not transmit anything. Connect it to your mail handler before going live.</span>
+      </div>
+
+      <p class="form-msg" id="formOk" hidden>
+        <i class="ph ph-check-circle" aria-hidden="true"></i>
+        <span>Thank you. In the live version this request would now be with the sales desk.</span>
+      </p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-grid">
+      <div>
+        <a class="brand" href="#top" style="margin:0">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">VIK-COMPOSITE <span>GmbH</span></span>
+        </a>
+        <p class="ft-blurb">
+          Consumables and advanced solutions for composite and metal production.
+          Family managed since 2008.
+        </p>
+      </div>
+
+      <div>
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#products">Bagging and sealing</a></li>
+          <li><a href="#products">Release and lay-up</a></li>
+          <li><a href="#products">Infusion and tooling</a></li>
+          <li><a href="#thermal">Thermal management</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About us</a></li>
+          <li><a href="#quality">Quality</a></li>
+          <li><a href="#industries">Industries</a></li>
+          <li><a href="#news">News</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#contact">Request a quote</a></li>
+          <li><a href="tel:+4971719203800">+49 7171 92038-0</a></li>
+          <li><a href="mailto:sales@vik-composite.com">sales@vik-composite.com</a></li>
+          <li><a href="#contact">How to find us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ft-bot">
+      <span>© <span id="year">2026</span> VIK-COMPOSITE GmbH. Managing Director Viktor Ruppel. HRB 738168, Amtsgericht Ulm.</span>
+      <span style="display:flex;gap:22px;flex-wrap:wrap">
+        <a href="#">Legal notice</a>
+        <a href="#">Privacy</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- reveal on entry -------------------------------------------------
+     Why: sequences each section so the eye lands on the headline before the
+     supporting detail. Hierarchy, not decoration. IntersectionObserver only. */
+  var revealables = document.querySelectorAll(".rv");
+  if (reduce || !("IntersectionObserver" in window)) {
+    revealables.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
+    revealables.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---- header state ----------------------------------------------------
+     Why: tells the reader the page has left the hero and the bar is now a
+     floating layer. A sentinel keeps this off the scroll thread. */
+  var hdr = document.getElementById("hdr");
+  var sentinel = document.getElementById("top-sentinel");
+  if (sentinel && "IntersectionObserver" in window) {
+    new IntersectionObserver(function(e){
+      hdr.classList.toggle("stuck", !e[0].isIntersecting);
+    }, { threshold: 0 }).observe(sentinel);
+  }
+
+  /* ---- mobile navigation ---- */
+  var nav = document.getElementById("nav");
+  var navToggle = document.getElementById("navToggle");
+  function closeNav(){
+    nav.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+  }
+  navToggle.addEventListener("click", function(){
+    var open = nav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", String(open));
+  });
+  nav.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", closeNav); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeNav(); });
+
+  /* ---- announcement bar: dismissible, and it stays dismissed ---- */
+  var notice = document.getElementById("notice");
+  try { if (localStorage.getItem("vik-notice") === "closed") notice.hidden = true; } catch (err) {}
+  document.getElementById("noticeClose").addEventListener("click", function(){
+    notice.hidden = true;
+    try { localStorage.setItem("vik-notice", "closed"); } catch (err) {}
+  });
+
+  /* ---- quote form: validate inline, show busy, then confirm ---- */
+  var form = document.getElementById("quoteForm");
+  var btn = document.getElementById("submitBtn");
+  var label = document.getElementById("submitLabel");
+  var ok = document.getElementById("formOk");
+
+  var rules = [
+    { id: "f-name",    err: "e-name",    test: function(v){ return v.trim().length > 1; } },
+    { id: "f-company", err: "e-company", test: function(v){ return v.trim().length > 1; } },
+    { id: "f-email",   err: "e-email",   test: function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); } },
+    { id: "f-msg",     err: "e-msg",     test: function(v){ return v.trim().length > 9; } }
+  ];
+
+  function check(rule, markInvalid){
+    var input = document.getElementById(rule.id);
+    var field = input.closest("[data-field]");
+    var valid = rule.test(input.value);
+    if (markInvalid) {
+      field.classList.toggle("invalid", !valid);
+      input.setAttribute("aria-invalid", String(!valid));
+      input.setAttribute("aria-describedby", valid ? "" : rule.err);
+    } else if (valid) {
+      field.classList.remove("invalid");
+      input.setAttribute("aria-invalid", "false");
+    }
+    return valid;
+  }
+
+  rules.forEach(function(rule){
+    var input = document.getElementById(rule.id);
+    input.addEventListener("blur", function(){ check(rule, true); });
+    input.addEventListener("input", function(){ check(rule, false); });
+  });
+
+  var timer = null;
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    ok.hidden = true;
+
+    var firstBad = null;
+    rules.forEach(function(rule){
+      var valid = check(rule, true);
+      if (!valid && !firstBad) firstBad = document.getElementById(rule.id);
+    });
+    if (firstBad) { firstBad.focus(); return; }
+
+    btn.dataset.busy = "true";
+    btn.setAttribute("aria-busy", "true");
+    label.textContent = "Sending";
+
+    timer = window.setTimeout(function(){
+      btn.dataset.busy = "false";
+      btn.removeAttribute("aria-busy");
+      label.textContent = "Send request";
+      ok.hidden = false;
+      form.reset();
+      rules.forEach(function(rule){
+        document.getElementById(rule.id).closest("[data-field]").classList.remove("invalid");
+      });
+    }, 700);
+  });
+
+  window.addEventListener("pagehide", function(){ if (timer) window.clearTimeout(timer); });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
